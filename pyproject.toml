@@ -24,7 +24,11 @@ dynamic = ["version", "readme"]
 requires-python = ">=3.8"
 
 [tool.setuptools]
-packages = ["svsuperestimator"]
+packages = { find = { include = ["svsuperestimator*"] } }
+include-package-data = true
+
+[tool.setuptools.package-data]
+svsuperestimator = ["**/*.yaml", "**/*.yml", "**/*.json", "**/*.csv"]
 
 [tool.setuptools.dynamic]
 version = {attr = "svsuperestimator.VERSION"}
